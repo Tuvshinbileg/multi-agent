@@ -1,0 +1,21 @@
+# secrets / local env
+.env
+.env.*
+!.env.example
+
+# local session notes
+last_session.txt
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.import_linter_cache/
+
+# node
+node_modules/

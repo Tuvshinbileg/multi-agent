@@ -1,0 +1,11 @@
+{
+  "method": "POST",
+  "path": "/api/applicants/lookup",
+  "request": {
+    "register_no": "УБ00000000"
+  },
+  "status": 404,
+  "body": {
+    "error": "not found"
+  }
+}

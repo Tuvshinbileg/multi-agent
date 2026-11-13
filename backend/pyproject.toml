@@ -1,0 +1,95 @@
+[project]
+name = "los-backend"
+version = "0.1.0"
+description = "LOS backend: FastAPI + Clean Architecture + LangGraph agents"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "dependency-injector>=4.42",
+    "sqlalchemy[asyncio]>=2.1,<3",
+    "aiosqlite>=0.20",
+    "asyncpg>=0.30",
+    "alembic>=1.14",
+    "cryptography>=43",
+    "python-multipart>=0.0.17",
+    "pdfplumber>=0.11",
+    "langgraph>=1.2,<2",
+    "langchain-anthropic>=1.7,<2",
+    "langgraph-checkpoint-sqlite>=3.1,<4",
+    "langgraph-checkpoint-postgres>=3.2,<4",
+    "psycopg[binary]>=3.2",
+    "httpx>=0.28",
+    "langchain-openai>=1,<2",
+    "langfuse>=3,<5",
+    "langchain>=1,<2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=6.0",
+    "httpx>=0.28",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "import-linter>=2.1",
+    "langgraph-cli[inmem]>=0.4.42",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "live: calls real external services (Claude, ЗМС, ХУР); skipped by default",
+    "postgres: needs a running Postgres (docker compose up -d db)",
+]
+addopts = "-m 'not live and not postgres'"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["src/infra/database/migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI / dependency-injector idiom: Depends(Provide[...]) as a parameter default.
+extend-immutable-calls = ["fastapi.Depends", "fastapi.File", "fastapi.Form", "dependency_injector.wiring.Provide"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+ignore_missing_imports = true
+check_untyped_defs = true
+exclude = ["src/infra/database/migrations/"]
+
+[tool.importlinter]
+root_package = "src"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Clean Architecture layers: api → domain ← infra"
+type = "layers"
+layers = ["src.main", "src.api", "src.config", "src.infra", "src.domain"]
+
+[[tool.importlinter.contracts]]
+name = "Domain is framework-free"
+type = "forbidden"
+source_modules = ["src.domain"]
+forbidden_modules = ["fastapi", "sqlalchemy", "pydantic_settings", "langgraph", "langchain_core", "langchain_anthropic", "dependency_injector", "src.api", "src.infra", "src.config"]
+
+[[tool.importlinter.contracts]]
+name = "API talks to domain interfaces, never to infra implementations"
+type = "forbidden"
+source_modules = ["src.api"]
+forbidden_modules = ["src.infra"]
+allow_indirect_imports = true

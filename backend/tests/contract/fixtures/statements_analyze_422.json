@@ -1,0 +1,16 @@
+{
+  "method": "POST",
+  "path": "/api/statements/analyze",
+  "request": {
+    "form": {
+      "bank": "khan"
+    },
+    "file": "note.txt"
+  },
+  "status": 422,
+  "body": {
+    "errors": {
+      "file": "Зөвхөн PDF файл оруулна уу."
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "method": "GET",
+  "path": "/api/cases/1040/progress",
+  "request": null,
+  "status": 200,
+  "body": {
+    "application_id": 1040,
+    "current_step": "analysis",
+    "state": "waiting",
+    "events": [
+      {
+        "step": "received",
+        "date": "2026-10-22"
+      },
+      {
+        "step": "data_fetch",
+        "date": "2026-10-24"
+      },
+      {
+        "step": "analysis",
+        "note": "ЗМС-д хугацаа хэтэрсэн зээл илэрсэн — тайлбар хүлээж буй"
+      }
+    ]
+  }
+}

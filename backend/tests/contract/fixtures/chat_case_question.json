@@ -1,0 +1,26 @@
+{
+  "method": "POST",
+  "path": "/api/chat",
+  "request": {
+    "thread_id": "contract-chat_case_question",
+    "message": "#1040: AI дүгнэлтийн хүчин зүйл: \"Төлөлтийн түүх\". Юунаас үүдсэн, юуг шалгах вэ?"
+  },
+  "status": 200,
+  "events": [
+    {
+      "type": "tool",
+      "name": "get_assessment"
+    },
+    {
+      "type": "tool",
+      "name": "get_application"
+    },
+    {
+      "type": "text",
+      "delta": "root = Stack([c, why, check, src])\nc = Callout(\"warning\", \"Төлөлтийн түүх\", \"1 зээл хугацаа хэтэрсэн\")\nwhy = TextContent(\"1 зээл хугацаа хэтэрсэн; хэтэрсэн зээл бүр скорт −90.\")\ncheck = TextContent(\"Шалгах: ЗМС-ийн дэлгэрэнгүй (хэтрэлтийн хоног, төлөгдсөн эсэх), зээлдэгчийн тайлбар.\")\nsrc = TextContent(\"Эх сурвалж: скорын загварын хүчин зүйл · зээлийн хүсэлтийн мэдээлэл\", \"small\")"
+    },
+    {
+      "type": "done"
+    }
+  ]
+}

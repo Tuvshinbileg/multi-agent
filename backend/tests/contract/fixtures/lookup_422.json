@@ -1,0 +1,13 @@
+{
+  "method": "POST",
+  "path": "/api/applicants/lookup",
+  "request": {
+    "register_no": "abc"
+  },
+  "status": 422,
+  "body": {
+    "errors": {
+      "register_no": "Регистр 2 кирилл үсэг + 8 оронтой тоо байна (жишээ: УБ12345678)."
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "method": "POST",
+  "path": "/api/cases/1040/alerts",
+  "request": {
+    "alert_id": "rule-overdue-1040",
+    "source": "rule",
+    "title": "Хугацаа хэтэрсэн зээлтэй",
+    "action": "acknowledged",
+    "reason": "Зээлдэгч тайлбар өгсөн",
+    "at": "2026-11-05T10:00:00.000Z"
+  },
+  "status": 200,
+  "body": {
+    "ok": true
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "method": "POST",
+  "path": "/api/applications",
+  "request": {
+    "last_name": "",
+    "first_name": "",
+    "register_no": "123",
+    "phone": "",
+    "employment_type": "",
+    "monthly_income": null,
+    "loan_type": "",
+    "amount": null,
+    "term_months": null
+  },
+  "status": 422,
+  "body": {
+    "errors": {
+      "last_name": "Овог оруулна уу.",
+      "first_name": "Нэр оруулна уу.",
+      "register_no": "Регистр 2 кирилл үсэг + 8 оронтой тоо байна (жишээ: УБ12345678).",
+      "phone": "Утасны дугаар 8 оронтой байна.",
+      "employment_type": "Ажил эрхлэлтээ сонгоно уу.",
+      "monthly_income": "Сарын орлого 0-ээс их байна.",
+      "loan_type": "Зээлийн төрлөө сонгоно уу.",
+      "amount": "Дүн 500,000₮ – 1,000,000,000₮ хооронд байна.",
+      "term_months": "Хугацаа 3–360 сар байна."
+    }
+  }
+}

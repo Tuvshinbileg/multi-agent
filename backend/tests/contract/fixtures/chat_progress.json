@@ -1,0 +1,44 @@
+{
+  "method": "POST",
+  "path": "/api/chat",
+  "request": {
+    "thread_id": "contract-chat_progress",
+    "message": "#1040 хүсэлтийн явц"
+  },
+  "status": 200,
+  "events": [
+    {
+      "type": "tool",
+      "name": "get_application"
+    },
+    {
+      "type": "progress",
+      "progress": {
+        "application_id": 1040,
+        "current_step": "analysis",
+        "state": "waiting",
+        "events": [
+          {
+            "step": "received",
+            "date": "2026-10-22"
+          },
+          {
+            "step": "data_fetch",
+            "date": "2026-10-24"
+          },
+          {
+            "step": "analysis",
+            "note": "ЗМС-д хугацаа хэтэрсэн зээл илэрсэн — тайлбар хүлээж буй"
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "delta": "root = Stack([progress, next])\nprogress = LoanProgress(1040, \"analysis\", \"waiting\", \"Батсүх Номин\", [progresse0, progresse1, progresse2])\nprogresse0 = {step: \"received\", date: \"2026-10-22\"}\nprogresse1 = {step: \"data_fetch\", date: \"2026-10-24\"}\nprogresse2 = {step: \"analysis\", note: \"ЗМС-д хугацаа хэтэрсэн зээл илэрсэн — тайлбар хүлээж буй\"}\nnext = Buttons([nb, sb])\nnb = Button(\"Хүсэлтийг үнэлэх\", @ToAssistant(\"#1040 хүсэлтийг үнэл\"), \"primary\")\nsb = Button(\"Дансны хуулга оруулах\", @ToAssistant(\"#1040 хүсэлтийн дансны хуулга шинжлэх\"), \"secondary\")"
+    },
+    {
+      "type": "done"
+    }
+  ]
+}

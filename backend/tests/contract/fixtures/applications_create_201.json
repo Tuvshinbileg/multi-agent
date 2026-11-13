@@ -1,0 +1,23 @@
+{
+  "method": "POST",
+  "path": "/api/applications",
+  "request": {
+    "last_name": "Батболд",
+    "first_name": "Сараа",
+    "register_no": "УБ90010112",
+    "phone": "99112233",
+    "employment_type": "salaried",
+    "monthly_income": 2500000,
+    "loan_type": "consumer",
+    "amount": 5000000,
+    "term_months": 24
+  },
+  "status": 201,
+  "body": {
+    "id": 1124,
+    "loan_type": "consumer",
+    "amount": 5000000,
+    "term_months": 24,
+    "status": "new"
+  }
+}

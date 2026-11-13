@@ -1,0 +1,13 @@
+{
+  "method": "POST",
+  "path": "/api/info/fetch",
+  "request": {
+    "register_no": "СХ93042863"
+  },
+  "status": 422,
+  "body": {
+    "errors": {
+      "source": "Эх сурвалжаа сонгоно уу."
+    }
+  }
+}

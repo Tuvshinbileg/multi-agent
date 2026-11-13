@@ -1,0 +1,11 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "orchestrator": "./src/studio.py:orchestrator",
+    "credit_analyst": "./src/studio.py:credit_analyst",
+    "evidence_analyst": "./src/studio.py:evidence_analyst",
+    "clarification_drafter": "./src/studio.py:clarification_drafter"
+  },
+  "env": ".env",
+  "python_version": "3.12"
+}

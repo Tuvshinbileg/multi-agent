@@ -1,0 +1,36 @@
+{
+  "method": "GET",
+  "path": "/api/cases/1018/assessment",
+  "request": null,
+  "status": 200,
+  "body": {
+    "application_id": 1018,
+    "recommendation": "approve",
+    "score": 820,
+    "risk_level": "low",
+    "dti": 8.5,
+    "factors": [
+      {
+        "label": "Өр/орлогын харьцаа",
+        "impact": "positive",
+        "detail": "DTI 8.5% (< 40%)"
+      },
+      {
+        "label": "Төлөлтийн түүх",
+        "impact": "positive",
+        "detail": "Хугацаа хэтрэлтгүй"
+      },
+      {
+        "label": "Орлого",
+        "impact": "positive",
+        "detail": "Сарын орлого 2.5 сая₮-өөс дээш"
+      }
+    ],
+    "summary": "Скор 820, DTI 8.5% — эрсдэл бага тул батлахыг санал болгож байна.",
+    "generated_at": "2026-10-16T02:15:00.000Z",
+    "decision": {
+      "decision": "approve",
+      "at": "2026-10-17T03:40:00.000Z"
+    }
+  }
+}

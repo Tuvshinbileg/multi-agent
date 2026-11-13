@@ -1,0 +1,68 @@
+{
+  "method": "POST",
+  "path": "/api/chat",
+  "request": {
+    "thread_id": "contract-chat_evaluate",
+    "message": "#1023 хүсэлтийг үнэл"
+  },
+  "status": 200,
+  "events": [
+    {
+      "type": "tool",
+      "name": "get_application"
+    },
+    {
+      "type": "tool",
+      "name": "get_applicant_history"
+    },
+    {
+      "type": "tool",
+      "name": "calculate_score"
+    },
+    {
+      "type": "assessment",
+      "assessment": {
+        "application_id": 1023,
+        "recommendation": "approve",
+        "score": 820,
+        "risk_level": "low",
+        "dti": 13.3,
+        "factors": [
+          {
+            "label": "Өр/орлогын харьцаа",
+            "impact": "positive",
+            "detail": "DTI 13.3% (< 40%)"
+          },
+          {
+            "label": "Төлөлтийн түүх",
+            "impact": "positive",
+            "detail": "Хугацаа хэтрэлтгүй"
+          },
+          {
+            "label": "Орлого",
+            "impact": "positive",
+            "detail": "Сарын орлого 2.5 сая₮-өөс дээш"
+          }
+        ],
+        "summary": "Скор 820, DTI 13.3% — эрсдэл бага тул батлахыг санал болгож байна.",
+        "generated_at": "2026-11-05T14:58:46.883Z",
+        "statement_ids": [
+          "640a7129-eb3e-4f28-830a-6e392736c7e0",
+          "f5b571d7-c4f0-4fe1-9ac0-104d99887d64"
+        ],
+        "alert_ids": [
+          "stmt-640a7129-eb3e-4f28-830a-6e392736c7e0-0",
+          "stmt-f5b571d7-c4f0-4fe1-9ac0-104d99887d64-0"
+        ],
+        "info_fetched": {}
+      }
+    },
+    {
+      "type": "text",
+      "delta": "root = Stack([header, row, note, decision])\nheader = CardHeader(\"Хүсэлт #1023 — Хэрэглээний зээл\", \"8,000,000₮ · 24 сар · 2026-10-21\")\nrow = Stack([applicant, score], \"row\", \"m\", \"stretch\", \"start\", true)\napplicant = ApplicantCard(\"Ганбаатар Бат-Эрдэнэ\", \"УБ****12\", \"9911****\", \"salaried\", 2800000, \"2021-04-12\", 1, 0)\nscore = ScoreCard(1023, 820, \"low\", [f0, f1, f2], 13.3)\nnote = TextContent(\"Скор 820, DTI 13.3% — эрсдэл бага тул батлахыг санал болгож байна.\")\ndecision = DecisionPanel(1023, \"approve\")\nf0 = {label: \"Өр/орлогын харьцаа\", impact: \"positive\", detail: \"DTI 13.3% (< 40%)\"}\nf1 = {label: \"Төлөлтийн түүх\", impact: \"positive\", detail: \"Хугацаа хэтрэлтгүй\"}\nf2 = {label: \"Орлого\", impact: \"positive\", detail: \"Сарын орлого 2.5 сая₮-өөс дээш\"}"
+    },
+    {
+      "type": "done"
+    }
+  ]
+}

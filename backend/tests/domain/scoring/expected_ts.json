@@ -1,0 +1,701 @@
+{
+ "fixtures": {
+  "1023": {
+   "score": {
+    "score": 820,
+    "riskLevel": "low",
+    "dti": 13.3,
+    "factors": [
+     {
+      "label": "Өр/орлогын харьцаа",
+      "impact": "positive",
+      "detail": "DTI 13.3% (< 40%)"
+     },
+     {
+      "label": "Төлөлтийн түүх",
+      "impact": "positive",
+      "detail": "Хугацаа хэтрэлтгүй"
+     },
+     {
+      "label": "Орлого",
+      "impact": "positive",
+      "detail": "Сарын орлого 2.5 сая₮-өөс дээш"
+     }
+    ],
+    "recommendation": "approve"
+   },
+   "alerts": []
+  },
+  "1031": {
+   "score": {
+    "score": 820,
+    "riskLevel": "low",
+    "dti": 21.5,
+    "factors": [
+     {
+      "label": "Өр/орлогын харьцаа",
+      "impact": "positive",
+      "detail": "DTI 21.5% (< 40%)"
+     },
+     {
+      "label": "Төлөлтийн түүх",
+      "impact": "positive",
+      "detail": "Хугацаа хэтрэлтгүй"
+     },
+     {
+      "label": "Орлого",
+      "impact": "positive",
+      "detail": "Сарын орлого 2.5 сая₮-өөс дээш"
+     }
+    ],
+    "recommendation": "approve"
+   },
+   "alerts": [
+    {
+     "id": "rule-active-1031",
+     "severity": "warning",
+     "title": "2 идэвхтэй зээлтэй",
+     "detail": "Нийт өрийн ачааллыг ЗМС-ээс шалгана уу.",
+     "source": "rule",
+     "applicant_tab": "zms"
+    }
+   ]
+  },
+  "1036": {
+   "score": {
+    "score": 790,
+    "riskLevel": "low",
+    "dti": 17.2,
+    "factors": [
+     {
+      "label": "Өр/орлогын харьцаа",
+      "impact": "positive",
+      "detail": "DTI 17.2% (< 40%)"
+     },
+     {
+      "label": "Төлөлтийн түүх",
+      "impact": "positive",
+      "detail": "Хугацаа хэтрэлтгүй"
+     },
+     {
+      "label": "Орлого",
+      "impact": "negative",
+      "detail": "Сарын орлого 2.5 сая₮-өөс бага"
+     }
+    ],
+    "recommendation": "approve"
+   },
+   "alerts": []
+  },
+  "1040": {
+   "score": {
+    "score": 640,
+    "riskLevel": "medium",
+    "dti": 33.9,
+    "factors": [
+     {
+      "label": "Өр/орлогын харьцаа",
+      "impact": "positive",
+      "detail": "DTI 33.9% (< 40%)"
+     },
+     {
+      "label": "Төлөлтийн түүх",
+      "impact": "negative",
+      "detail": "1 зээл хугацаа хэтэрсэн"
+     },
+     {
+      "label": "Орлого",
+      "impact": "negative",
+      "detail": "Сарын орлого 2.5 сая₮-өөс бага"
+     }
+    ],
+    "recommendation": "request_info"
+   },
+   "alerts": [
+    {
+     "id": "rule-overdue-1040",
+     "severity": "danger",
+     "title": "1 зээл хугацаа хэтэрсэн байна",
+     "detail": "Зээлийн мэдээллийн санд (ЗМС) хугацаа хэтэрсэн зээл бүртгэлтэй.",
+     "evidence": [
+      "Идэвхтэй зээл: 1",
+      "Хугацаа хэтэрсэн: 1"
+     ],
+     "source": "rule",
+     "applicant_tab": "zms"
+    }
+   ]
+  },
+  "1044": {
+   "score": {
+    "score": 820,
+    "riskLevel": "low",
+    "dti": 20.5,
+    "factors": [
+     {
+      "label": "Өр/орлогын харьцаа",
+      "impact": "positive",
+      "detail": "DTI 20.5% (< 40%)"
+     },
+     {
+      "label": "Төлөлтийн түүх",
+      "impact": "positive",
+      "detail": "Хугацаа хэтрэлтгүй"
+     },
+     {
+      "label": "Орлого",
+      "impact": "positive",
+      "detail": "Сарын орлого 2.5 сая₮-өөс дээш"
+     }
+    ],
+    "recommendation": "approve"
+   },
+   "alerts": []
+  },
+  "1047": {
+   "score": {
+    "score": 790,
+    "riskLevel": "low",
+    "dti": 13.1,
+    "factors": [
+     {
+      "label": "Өр/орлогын харьцаа",
+      "impact": "positive",
+      "detail": "DTI 13.1% (< 40%)"
+     },
+     {
+      "label": "Төлөлтийн түүх",
+      "impact": "positive",
+      "detail": "Хугацаа хэтрэлтгүй"
+     },
+     {
+      "label": "Орлого",
+      "impact": "negative",
+      "detail": "Сарын орлого 2.5 сая₮-өөс бага"
+     }
+    ],
+    "recommendation": "approve"
+   },
+   "alerts": []
+  },
+  "1018": {
+   "score": {
+    "score": 820,
+    "riskLevel": "low",
+    "dti": 8.5,
+    "factors": [
+     {
+      "label": "Өр/орлогын харьцаа",
+      "impact": "positive",
+      "detail": "DTI 8.5% (< 40%)"
+     },
+     {
+      "label": "Төлөлтийн түүх",
+      "impact": "positive",
+      "detail": "Хугацаа хэтрэлтгүй"
+     },
+     {
+      "label": "Орлого",
+      "impact": "positive",
+      "detail": "Сарын орлого 2.5 сая₮-өөс дээш"
+     }
+    ],
+    "recommendation": "approve"
+   },
+   "alerts": []
+  },
+  "958": {
+   "score": {
+    "score": 790,
+    "riskLevel": "low",
+    "dti": 15.6,
+    "factors": [
+     {
+      "label": "Өр/орлогын харьцаа",
+      "impact": "positive",
+      "detail": "DTI 15.6% (< 40%)"
+     },
+     {
+      "label": "Төлөлтийн түүх",
+      "impact": "positive",
+      "detail": "Хугацаа хэтрэлтгүй"
+     },
+     {
+      "label": "Орлого",
+      "impact": "negative",
+      "detail": "Сарын орлого 2.5 сая₮-өөс бага"
+     }
+    ],
+    "recommendation": "approve"
+   },
+   "alerts": []
+  },
+  "1012": {
+   "score": {
+    "score": 550,
+    "riskLevel": "medium",
+    "dti": 37.3,
+    "factors": [
+     {
+      "label": "Өр/орлогын харьцаа",
+      "impact": "positive",
+      "detail": "DTI 37.3% (< 40%)"
+     },
+     {
+      "label": "Төлөлтийн түүх",
+      "impact": "negative",
+      "detail": "2 зээл хугацаа хэтэрсэн"
+     },
+     {
+      "label": "Орлого",
+      "impact": "negative",
+      "detail": "Сарын орлого 2.5 сая₮-өөс бага"
+     }
+    ],
+    "recommendation": "request_info"
+   },
+   "alerts": [
+    {
+     "id": "rule-overdue-1012",
+     "severity": "danger",
+     "title": "2 зээл хугацаа хэтэрсэн байна",
+     "detail": "Зээлийн мэдээллийн санд (ЗМС) хугацаа хэтэрсэн зээл бүртгэлтэй.",
+     "evidence": [
+      "Идэвхтэй зээл: 2",
+      "Хугацаа хэтэрсэн: 2"
+     ],
+     "source": "rule",
+     "applicant_tab": "zms"
+    },
+    {
+     "id": "rule-active-1012",
+     "severity": "warning",
+     "title": "2 идэвхтэй зээлтэй",
+     "detail": "Нийт өрийн ачааллыг ЗМС-ээс шалгана уу.",
+     "source": "rule",
+     "applicant_tab": "zms"
+    }
+   ]
+  }
+ },
+ "synthetic": [
+  {
+   "input": {
+    "id": 1,
+    "amount": 10000000,
+    "termMonths": 12,
+    "monthlyIncome": 2000000,
+    "overdueLoans": 0,
+    "activeLoans": 0
+   },
+   "score": {
+    "score": 590,
+    "riskLevel": "medium",
+    "dti": 46.7,
+    "factors": [
+     {
+      "label": "Өр/орлогын харьцаа",
+      "impact": "negative",
+      "detail": "DTI 46.7% (≥ 40%)"
+     },
+     {
+      "label": "Төлөлтийн түүх",
+      "impact": "positive",
+      "detail": "Хугацаа хэтрэлтгүй"
+     },
+     {
+      "label": "Орлого",
+      "impact": "negative",
+      "detail": "Сарын орлого 2.5 сая₮-өөс бага"
+     }
+    ],
+    "recommendation": "request_info"
+   },
+   "alerts": [
+    {
+     "id": "rule-dti-1",
+     "severity": "warning",
+     "title": "Өр/орлогын харьцаа өндөр: DTI 46.7%",
+     "detail": "Босго 40%. Сарын төлбөр орлогод хэт их ногдож байна.",
+     "evidence": [
+      "Сарын төлбөр ≈ 933,333₮",
+      "Сарын орлого: 2,000,000₮"
+     ],
+     "source": "rule"
+    }
+   ]
+  },
+  {
+   "input": {
+    "id": 2,
+    "amount": 20000000,
+    "termMonths": 12,
+    "monthlyIncome": 2000000,
+    "overdueLoans": 3,
+    "activeLoans": 4
+   },
+   "score": {
+    "score": 300,
+    "riskLevel": "high",
+    "dti": 93.3,
+    "factors": [
+     {
+      "label": "Өр/орлогын харьцаа",
+      "impact": "negative",
+      "detail": "DTI 93.3% (≥ 40%)"
+     },
+     {
+      "label": "Төлөлтийн түүх",
+      "impact": "negative",
+      "detail": "3 зээл хугацаа хэтэрсэн"
+     },
+     {
+      "label": "Орлого",
+      "impact": "negative",
+      "detail": "Сарын орлого 2.5 сая₮-өөс бага"
+     }
+    ],
+    "recommendation": "reject"
+   },
+   "alerts": [
+    {
+     "id": "rule-overdue-2",
+     "severity": "danger",
+     "title": "3 зээл хугацаа хэтэрсэн байна",
+     "detail": "Зээлийн мэдээллийн санд (ЗМС) хугацаа хэтэрсэн зээл бүртгэлтэй.",
+     "evidence": [
+      "Идэвхтэй зээл: 4",
+      "Хугацаа хэтэрсэн: 3"
+     ],
+     "source": "rule",
+     "applicant_tab": "zms"
+    },
+    {
+     "id": "rule-dti-2",
+     "severity": "danger",
+     "title": "Өр/орлогын харьцаа өндөр: DTI 93.3%",
+     "detail": "Босго 40%. Сарын төлбөр орлогод хэт их ногдож байна.",
+     "evidence": [
+      "Сарын төлбөр ≈ 1,866,667₮",
+      "Сарын орлого: 2,000,000₮"
+     ],
+     "source": "rule"
+    },
+    {
+     "id": "rule-active-2",
+     "severity": "warning",
+     "title": "4 идэвхтэй зээлтэй",
+     "detail": "Нийт өрийн ачааллыг ЗМС-ээс шалгана уу.",
+     "source": "rule",
+     "applicant_tab": "zms"
+    }
+   ]
+  },
+  {
+   "input": {
+    "id": 3,
+    "amount": 5000000,
+    "termMonths": 14,
+    "monthlyIncome": 1000000,
+    "overdueLoans": 0,
+    "activeLoans": 0
+   },
+   "score": {
+    "score": 590,
+    "riskLevel": "medium",
+    "dti": 40,
+    "factors": [
+     {
+      "label": "Өр/орлогын харьцаа",
+      "impact": "negative",
+      "detail": "DTI 40% (≥ 40%)"
+     },
+     {
+      "label": "Төлөлтийн түүх",
+      "impact": "positive",
+      "detail": "Хугацаа хэтрэлтгүй"
+     },
+     {
+      "label": "Орлого",
+      "impact": "negative",
+      "detail": "Сарын орлого 2.5 сая₮-өөс бага"
+     }
+    ],
+    "recommendation": "request_info"
+   },
+   "alerts": [
+    {
+     "id": "rule-dti-3",
+     "severity": "warning",
+     "title": "Өр/орлогын харьцаа өндөр: DTI 40%",
+     "detail": "Босго 40%. Сарын төлбөр орлогод хэт их ногдож байна.",
+     "evidence": [
+      "Сарын төлбөр ≈ 400,000₮",
+      "Сарын орлого: 1,000,000₮"
+     ],
+     "source": "rule"
+    }
+   ]
+  },
+  {
+   "input": {
+    "id": 4,
+    "amount": 3000000,
+    "termMonths": 48,
+    "loanType": "consumer",
+    "customerSince": "2026-01-01",
+    "submittedAt": "2026-10-21"
+   },
+   "score": {
+    "score": 820,
+    "riskLevel": "low",
+    "dti": 2.5,
+    "factors": [
+     {
+      "label": "Өр/орлогын харьцаа",
+      "impact": "positive",
+      "detail": "DTI 2.5% (< 40%)"
+     },
+     {
+      "label": "Төлөлтийн түүх",
+      "impact": "positive",
+      "detail": "Хугацаа хэтрэлтгүй"
+     },
+     {
+      "label": "Орлого",
+      "impact": "positive",
+      "detail": "Сарын орлого 2.5 сая₮-өөс дээш"
+     }
+    ],
+    "recommendation": "approve"
+   },
+   "alerts": [
+    {
+     "id": "rule-term-4",
+     "severity": "warning",
+     "title": "Хугацаа бүтээгдэхүүний дээд хязгаараас хэтэрсэн",
+     "evidence": [
+      "Хүссэн: 48 сар",
+      "Дээд хязгаар: 36 сар"
+     ],
+     "source": "rule"
+    },
+    {
+     "id": "rule-tenure-4",
+     "severity": "info",
+     "title": "Шинэ харилцагч (1 жилээс бага)",
+     "evidence": [
+      "Харилцагч болсон: 2026-01-01"
+     ],
+     "source": "rule"
+    }
+   ]
+  },
+  {
+   "input": {
+    "id": 5,
+    "amount": 3000000,
+    "termMonths": 24,
+    "customerSince": "2025-10-21",
+    "submittedAt": "2026-10-21"
+   },
+   "score": {
+    "score": 820,
+    "riskLevel": "low",
+    "dti": 5,
+    "factors": [
+     {
+      "label": "Өр/орлогын харьцаа",
+      "impact": "positive",
+      "detail": "DTI 5% (< 40%)"
+     },
+     {
+      "label": "Төлөлтийн түүх",
+      "impact": "positive",
+      "detail": "Хугацаа хэтрэлтгүй"
+     },
+     {
+      "label": "Орлого",
+      "impact": "positive",
+      "detail": "Сарын орлого 2.5 сая₮-өөс дээш"
+     }
+    ],
+    "recommendation": "approve"
+   },
+   "alerts": []
+  },
+  {
+   "input": {
+    "id": 6,
+    "amount": 3000000,
+    "termMonths": 24,
+    "customerSince": "2025-10-22",
+    "submittedAt": "2026-10-21"
+   },
+   "score": {
+    "score": 820,
+    "riskLevel": "low",
+    "dti": 5,
+    "factors": [
+     {
+      "label": "Өр/орлогын харьцаа",
+      "impact": "positive",
+      "detail": "DTI 5% (< 40%)"
+     },
+     {
+      "label": "Төлөлтийн түүх",
+      "impact": "positive",
+      "detail": "Хугацаа хэтрэлтгүй"
+     },
+     {
+      "label": "Орлого",
+      "impact": "positive",
+      "detail": "Сарын орлого 2.5 сая₮-өөс дээш"
+     }
+    ],
+    "recommendation": "approve"
+   },
+   "alerts": [
+    {
+     "id": "rule-tenure-6",
+     "severity": "info",
+     "title": "Шинэ харилцагч (1 жилээс бага)",
+     "evidence": [
+      "Харилцагч болсон: 2025-10-22"
+     ],
+     "source": "rule"
+    }
+   ]
+  },
+  {
+   "input": {
+    "id": 7,
+    "amount": 6000000,
+    "termMonths": 24,
+    "monthlyIncome": 2500000
+   },
+   "score": {
+    "score": 820,
+    "riskLevel": "low",
+    "dti": 11.2,
+    "factors": [
+     {
+      "label": "Өр/орлогын харьцаа",
+      "impact": "positive",
+      "detail": "DTI 11.2% (< 40%)"
+     },
+     {
+      "label": "Төлөлтийн түүх",
+      "impact": "positive",
+      "detail": "Хугацаа хэтрэлтгүй"
+     },
+     {
+      "label": "Орлого",
+      "impact": "positive",
+      "detail": "Сарын орлого 2.5 сая₮-өөс дээш"
+     }
+    ],
+    "recommendation": "approve"
+   },
+   "alerts": []
+  },
+  {
+   "input": {
+    "id": 8,
+    "amount": 600000000,
+    "termMonths": 12,
+    "monthlyIncome": 500000,
+    "overdueLoans": 9,
+    "activeLoans": 9
+   },
+   "score": {
+    "score": 300,
+    "riskLevel": "high",
+    "dti": 11200,
+    "factors": [
+     {
+      "label": "Өр/орлогын харьцаа",
+      "impact": "negative",
+      "detail": "DTI 11200% (≥ 40%)"
+     },
+     {
+      "label": "Төлөлтийн түүх",
+      "impact": "negative",
+      "detail": "9 зээл хугацаа хэтэрсэн"
+     },
+     {
+      "label": "Орлого",
+      "impact": "negative",
+      "detail": "Сарын орлого 2.5 сая₮-өөс бага"
+     }
+    ],
+    "recommendation": "reject"
+   },
+   "alerts": [
+    {
+     "id": "rule-overdue-8",
+     "severity": "danger",
+     "title": "9 зээл хугацаа хэтэрсэн байна",
+     "detail": "Зээлийн мэдээллийн санд (ЗМС) хугацаа хэтэрсэн зээл бүртгэлтэй.",
+     "evidence": [
+      "Идэвхтэй зээл: 9",
+      "Хугацаа хэтэрсэн: 9"
+     ],
+     "source": "rule",
+     "applicant_tab": "zms"
+    },
+    {
+     "id": "rule-dti-8",
+     "severity": "danger",
+     "title": "Өр/орлогын харьцаа өндөр: DTI 11200%",
+     "detail": "Босго 40%. Сарын төлбөр орлогод хэт их ногдож байна.",
+     "evidence": [
+      "Сарын төлбөр ≈ 56,000,000₮",
+      "Сарын орлого: 500,000₮"
+     ],
+     "source": "rule"
+    },
+    {
+     "id": "rule-active-8",
+     "severity": "warning",
+     "title": "9 идэвхтэй зээлтэй",
+     "detail": "Нийт өрийн ачааллыг ЗМС-ээс шалгана уу.",
+     "source": "rule",
+     "applicant_tab": "zms"
+    }
+   ]
+  },
+  {
+   "input": {
+    "id": 9,
+    "amount": 1000000,
+    "termMonths": 12,
+    "monthlyIncome": 9333333
+   },
+   "score": {
+    "score": 820,
+    "riskLevel": "low",
+    "dti": 1,
+    "factors": [
+     {
+      "label": "Өр/орлогын харьцаа",
+      "impact": "positive",
+      "detail": "DTI 1% (< 40%)"
+     },
+     {
+      "label": "Төлөлтийн түүх",
+      "impact": "positive",
+      "detail": "Хугацаа хэтрэлтгүй"
+     },
+     {
+      "label": "Орлого",
+      "impact": "positive",
+      "detail": "Сарын орлого 2.5 сая₮-өөс дээш"
+     }
+    ],
+    "recommendation": "approve"
+   },
+   "alerts": []
+  }
+ ]
+}

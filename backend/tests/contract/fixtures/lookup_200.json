@@ -1,0 +1,38 @@
+{
+  "method": "POST",
+  "path": "/api/applicants/lookup",
+  "request": {
+    "register_no": "УБ95031412"
+  },
+  "status": 200,
+  "body": {
+    "applicant": {
+      "full_name": "Ганбаатар Бат-Эрдэнэ",
+      "register_masked": "УБ****12",
+      "phone": "9911****",
+      "employment_type": "salaried",
+      "monthly_income": 2800000,
+      "customer_since": "2021-04-12",
+      "active_loans": 1,
+      "overdue_loans": 0
+    },
+    "applications": [
+      {
+        "id": 1023,
+        "loan_type": "consumer",
+        "amount": 8000000,
+        "term_months": 24,
+        "status": "new",
+        "submitted_at": "2026-10-21"
+      },
+      {
+        "id": 958,
+        "loan_type": "salary",
+        "amount": 4000000,
+        "term_months": 12,
+        "status": "approved",
+        "submitted_at": "2025-11-03"
+      }
+    ]
+  }
+}
