@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "f125f846-2005-49a4-9ac4-f2fcd17dd9c1",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/ailab/Workspace/dev/ai/agent-openui/.archify/architecture-los-agent-20261116-120609/candidate.json",
+  "output": "/home/ailab/Workspace/dev/ai/agent-openui/.archify/architecture-los-agent-20261116-120609/los-agent-architecture.html",
+  "specification": {
+    "sha256": "c73634ec2890327215f979a910e030a4fe8816c5a7ed6efaf3f858e0d2a2b052",
+    "bytes": 8557
+  },
+  "artifact": {
+    "sha256": "381f7f62950af60efd44d1d2b3488f06eca34b84691b56960899f50299206344",
+    "bytes": 857934
+  }
+}

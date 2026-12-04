@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/ailab/Workspace/dev/ai/agent-openui/.archify/workflow-chat-turn-20261116-120609/candidate.json",
+    "sha256": "37fd87db0ffaadd97c85810f40a226b9b1288926bd176aa544cb8b34568b1ed2",
+    "bytes": 10489
+  },
+  "artifact": {
+    "path": "/home/ailab/Workspace/dev/ai/agent-openui/.archify/workflow-chat-turn-20261116-120609/los-agent-chat-workflow.html",
+    "sha256": "862802a3c90958384d7901ee93d3804cd770dd01e8c0e32e11c68fb837e9b59e",
+    "bytes": 859707
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [
+    {
+      "code": "i18n/locale-fallback",
+      "severity": "warning",
+      "message": "meta.locale \"mn\" has no bundled catalog and no usable meta.translations; the Viewer chrome and <html lang> fall back to English.",
+      "subject": {
+        "diagramType": "workflow",
+        "path": "/meta/locale"
+      },
+      "evidence": {
+        "locale": "mn",
+        "bundledLocales": [
+          "en",
+          "zh-CN",
+          "zh-TW",
+          "es",
+          "ko",
+          "ar"
+        ]
+      },
+      "supportedFixes": [
+        "Supply meta.translations for this locale.",
+        "Use a bundled locale: en, zh-CN, zh-TW, es, ko, ar."
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/ailab/Workspace/dev/ai/agent-openui/.archify/workflow-chat-turn-20261116-120609/los-agent-chat-workflow.finalize.json",
+    "summaryReceipt": "/home/ailab/Workspace/dev/ai/agent-openui/.archify/workflow-chat-turn-20261116-120609/los-agent-chat-workflow.finalize-summary.json",
+    "browserCheckReceipt": "/home/ailab/Workspace/dev/ai/agent-openui/.archify/workflow-chat-turn-20261116-120609/los-agent-chat-workflow.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-16T04:07:12.161Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4028,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

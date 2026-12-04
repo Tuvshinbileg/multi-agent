@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "5372abc6-225a-4536-9654-34bcc7f2a8f8",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/home/ailab/Workspace/dev/ai/agent-openui/.archify/workflow-chat-turn-20261116-120609/candidate.json",
+  "output": "/home/ailab/Workspace/dev/ai/agent-openui/.archify/workflow-chat-turn-20261116-120609/los-agent-chat-workflow.html",
+  "specification": {
+    "sha256": "37fd87db0ffaadd97c85810f40a226b9b1288926bd176aa544cb8b34568b1ed2",
+    "bytes": 10489
+  },
+  "artifact": {
+    "sha256": "862802a3c90958384d7901ee93d3804cd770dd01e8c0e32e11c68fb837e9b59e",
+    "bytes": 859707
+  }
+}

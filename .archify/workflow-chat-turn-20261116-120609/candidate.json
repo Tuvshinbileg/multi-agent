@@ -1,0 +1,425 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "LOS Agent — чатын нэг turn-ийн workflow",
+    "locale": "mn",
+    "output": ".archify/workflow-chat-turn-20261116-120609/los-agent-chat-workflow.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/Tuvshinbileg/multi-agent.git",
+      "provider": "github",
+      "revision": "f010994d717d7abb467828451f54fadb4e99cd44"
+    }
+  },
+  "lanes": [
+    {
+      "id": "ui",
+      "label": "Frontend · Next.js"
+    },
+    {
+      "id": "api",
+      "label": "FastAPI · ChatService"
+    },
+    {
+      "id": "graph",
+      "label": "orchestrator_graph · LangGraph"
+    },
+    {
+      "id": "work",
+      "label": "Tools · Specialist agents"
+    },
+    {
+      "id": "guard",
+      "label": "Татгалзал",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "officer",
+    "send",
+    "route",
+    "turn",
+    "agent",
+    "assemble",
+    "render"
+  ],
+  "nodes": [
+    {
+      "id": "officer",
+      "lane": "ui",
+      "col": 0,
+      "type": "external",
+      "label": "Ажилтан",
+      "sublabel": "асуулт / товч"
+    },
+    {
+      "id": "send",
+      "lane": "ui",
+      "col": 1,
+      "type": "frontend",
+      "label": "Chat send()",
+      "sublabel": "thread_id + кейс scope",
+      "sources": [
+        {
+          "path": "frontend/src/components/chat/Chat.tsx",
+          "line": 176,
+          "end_line": 206,
+          "label": "send()"
+        }
+      ]
+    },
+    {
+      "id": "render",
+      "lane": "ui",
+      "col": 5,
+      "type": "frontend",
+      "label": "OpenUI Renderer",
+      "sublabel": "program → UI",
+      "sources": [
+        {
+          "path": "frontend/src/components/chat/AssistantMessage.tsx",
+          "line": 137,
+          "end_line": 148,
+          "label": "Renderer"
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "lane": "api",
+      "col": 1,
+      "type": "backend",
+      "label": "POST /api/chat",
+      "sublabel": "StreamingResponse",
+      "sources": [
+        {
+          "path": "backend/src/api/path/chat.py",
+          "line": 153,
+          "end_line": 163,
+          "label": "chat route"
+        }
+      ]
+    },
+    {
+      "id": "turn",
+      "lane": "api",
+      "col": 2,
+      "type": "backend",
+      "label": "ChatService.stream",
+      "sublabel": "parse_turn · регистр маск",
+      "sources": [
+        {
+          "path": "backend/src/infra/services/chat_service.py",
+          "line": 68,
+          "end_line": 93,
+          "label": "stream()"
+        },
+        {
+          "path": "backend/src/infra/agent/context.py",
+          "line": 100,
+          "end_line": 107,
+          "label": "parse_turn"
+        },
+        {
+          "path": "backend/src/infra/agent/pii.py",
+          "line": 18,
+          "end_line": 19,
+          "label": "scrub_text"
+        }
+      ]
+    },
+    {
+      "id": "assemble",
+      "lane": "api",
+      "col": 5,
+      "type": "backend",
+      "label": "ChatEvent assembler",
+      "sublabel": "tool → … → done | error",
+      "sources": [
+        {
+          "path": "backend/src/infra/agent/streaming.py",
+          "line": 169,
+          "end_line": 185,
+          "label": "chat_events"
+        },
+        {
+          "path": "backend/src/api/path/chat.py",
+          "line": 139,
+          "end_line": 150,
+          "label": "SSE frames"
+        }
+      ]
+    },
+    {
+      "id": "ckpt",
+      "lane": "graph",
+      "col": 2,
+      "type": "database",
+      "label": "Checkpointer",
+      "sublabel": "thread-ийн түүх",
+      "sources": [
+        {
+          "path": "backend/src/infra/agent/checkpointer.py",
+          "line": 19,
+          "end_line": 44,
+          "label": "open_checkpointer"
+        },
+        {
+          "path": "backend/src/infra/agent/runtime.py",
+          "line": 60,
+          "end_line": 73,
+          "label": "compile with saver"
+        }
+      ]
+    },
+    {
+      "id": "agent",
+      "lane": "graph",
+      "col": 3,
+      "type": "backend",
+      "label": "agent node",
+      "sublabel": "LLM + bound tools",
+      "tag": "≤ 6 tool round",
+      "sources": [
+        {
+          "path": "backend/src/infra/agent/nodes/agent.py",
+          "line": 98,
+          "end_line": 109,
+          "label": "agent()"
+        },
+        {
+          "path": "backend/src/infra/agent/graphs/orchestrator.py",
+          "line": 84,
+          "end_line": 89,
+          "label": "graph edges"
+        },
+        {
+          "path": "backend/src/config/settings.py",
+          "line": 56,
+          "label": "AGENT_MAX_TOOL_ROUNDS"
+        }
+      ]
+    },
+    {
+      "id": "toolnode",
+      "lane": "graph",
+      "col": 4,
+      "type": "messagebus",
+      "label": "ToolNode",
+      "sublabel": "нэг нэгээр · cache",
+      "sources": [
+        {
+          "path": "backend/src/infra/agent/graphs/orchestrator.py",
+          "line": 32,
+          "end_line": 52,
+          "label": "one_at_a_time"
+        }
+      ]
+    },
+    {
+      "id": "store",
+      "lane": "work",
+      "col": 2,
+      "type": "database",
+      "label": "Services + DB",
+      "sublabel": "unit of work · audit",
+      "sources": [
+        {
+          "path": "backend/src/infra/services/case_service.py",
+          "line": 131,
+          "end_line": 155,
+          "label": "save_assessment"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "lane": "work",
+      "col": 4,
+      "type": "backend",
+      "label": "Orchestrator tools",
+      "sublabel": "scope → persist → emit",
+      "sources": [
+        {
+          "path": "backend/src/infra/agent/tools/__init__.py",
+          "line": 19,
+          "end_line": 34,
+          "label": "14 tools"
+        },
+        {
+          "path": "backend/src/infra/agent/tools/_common.py",
+          "line": 24,
+          "end_line": 45,
+          "label": "scope / emit"
+        }
+      ]
+    },
+    {
+      "id": "specialist",
+      "lane": "work",
+      "col": 5,
+      "type": "backend",
+      "label": "Specialist graph",
+      "sublabel": "load → analyze → validate",
+      "tag": "Policy Guard",
+      "sources": [
+        {
+          "path": "backend/src/infra/agent/specialists/graph.py",
+          "line": 81,
+          "end_line": 131,
+          "label": "build_graph"
+        },
+        {
+          "path": "backend/src/infra/agent/tools/specialists.py",
+          "line": 72,
+          "end_line": 101,
+          "label": "run_credit_analysis"
+        }
+      ]
+    },
+    {
+      "id": "refusal",
+      "lane": "guard",
+      "col": 4,
+      "type": "security",
+      "label": "ToolRefusal",
+      "sublabel": "scope · DecisionPanel",
+      "sources": [
+        {
+          "path": "backend/src/infra/agent/tools/_common.py",
+          "line": 20,
+          "end_line": 29,
+          "label": "check_scope"
+        },
+        {
+          "path": "backend/src/infra/agent/tools/scoring.py",
+          "line": 122,
+          "end_line": 128,
+          "label": "record_decision gate"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "ask",
+      "from": "officer",
+      "to": "send"
+    },
+    {
+      "id": "post-chat",
+      "from": "send",
+      "to": "route",
+      "label": "POST",
+      "variant": "emphasis"
+    },
+    {
+      "id": "route-turn",
+      "from": "route",
+      "to": "turn",
+      "label": "agent.stream()",
+      "variant": "emphasis"
+    },
+    {
+      "id": "turn-agent",
+      "from": "turn",
+      "to": "agent",
+      "label": "graph.astream",
+      "variant": "emphasis"
+    },
+    {
+      "id": "agent-ckpt",
+      "from": "agent",
+      "to": "ckpt",
+      "label": "checkpoint",
+      "variant": "dashed",
+      "role": "async"
+    },
+    {
+      "id": "agent-toolnode",
+      "from": "agent",
+      "to": "toolnode",
+      "label": "tool_calls",
+      "role": "branch"
+    },
+    {
+      "id": "toolnode-agent",
+      "from": "toolnode",
+      "to": "agent",
+      "label": "ToolMessage",
+      "role": "return"
+    },
+    {
+      "id": "toolnode-tools",
+      "from": "toolnode",
+      "to": "tools",
+      "label": "execute"
+    },
+    {
+      "id": "tools-specialist",
+      "from": "tools",
+      "to": "specialist",
+      "label": "agent-as-tool",
+      "role": "branch"
+    },
+    {
+      "id": "tools-store",
+      "from": "tools",
+      "to": "store",
+      "label": "persist",
+      "role": "branch"
+    },
+    {
+      "id": "tools-refusal",
+      "from": "tools",
+      "to": "refusal",
+      "label": "зөвшөөрөгдөөгүй",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "agent-assemble",
+      "from": "agent",
+      "to": "assemble",
+      "label": "updates · custom · messages",
+      "variant": "emphasis"
+    },
+    {
+      "id": "assemble-render",
+      "from": "assemble",
+      "to": "render",
+      "label": "SSE",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Гол зам",
+      "items": [
+        "Мессежийн төгсгөлд (Идэвхтэй кейс: #id) нэмэгдэж, parse_turn түүнээс кейсийн scope-г гаргана",
+        "agent node tool дуудахгүй хариулбал graph дуусаж, текст нь OpenUI program болж очно",
+        "Tool-ийн side effect (alert, assessment, progress, focus) эхний текстээс өмнө илгээгдэнэ"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Agent ⇄ tools давталт",
+      "items": [
+        "Tool round-ийн төсөв дуусахад tool_choice none болж, model байгаа өгөгдлөөр хариулна",
+        "Унших tool-ийн үр дүн turn дотор cache-лагдана; бичих tool cache-г цэвэрлэнэ",
+        "Specialist: validate амжилтгүй бол analyze-г нэг удаа давтана, эцэст нь кодын fallback"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Хамгаалалт",
+      "items": [
+        "record_decision зөвхөн DecisionPanel-ийн баталгаажсан утгаар бичигдэнэ",
+        "ToolRefusal нь turn-ийг зогсоохгүй: алдааны JSON model руу буцаж, ажилтанд тайлбарлагдана",
+        "Recursion limit эсвэл exception гарвал урсгал error event-ээр төгсөнө"
+      ]
+    }
+  ]
+}

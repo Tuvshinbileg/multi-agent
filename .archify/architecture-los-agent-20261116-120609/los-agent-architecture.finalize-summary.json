@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/ailab/Workspace/dev/ai/agent-openui/.archify/architecture-los-agent-20261116-120609/candidate.json",
+    "sha256": "c73634ec2890327215f979a910e030a4fe8816c5a7ed6efaf3f858e0d2a2b052",
+    "bytes": 8557
+  },
+  "artifact": {
+    "path": "/home/ailab/Workspace/dev/ai/agent-openui/.archify/architecture-los-agent-20261116-120609/los-agent-architecture.html",
+    "sha256": "381f7f62950af60efd44d1d2b3488f06eca34b84691b56960899f50299206344",
+    "bytes": 857934
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [
+    {
+      "code": "i18n/locale-fallback",
+      "severity": "warning",
+      "message": "meta.locale \"mn\" has no bundled catalog and no usable meta.translations; the Viewer chrome and <html lang> fall back to English.",
+      "subject": {
+        "diagramType": "architecture",
+        "path": "/meta/locale"
+      },
+      "evidence": {
+        "locale": "mn",
+        "bundledLocales": [
+          "en",
+          "zh-CN",
+          "zh-TW",
+          "es",
+          "ko",
+          "ar"
+        ]
+      },
+      "supportedFixes": [
+        "Supply meta.translations for this locale.",
+        "Use a bundled locale: en, zh-CN, zh-TW, es, ko, ar."
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/ailab/Workspace/dev/ai/agent-openui/.archify/architecture-los-agent-20261116-120609/los-agent-architecture.finalize.json",
+    "summaryReceipt": "/home/ailab/Workspace/dev/ai/agent-openui/.archify/architecture-los-agent-20261116-120609/los-agent-architecture.finalize-summary.json",
+    "browserCheckReceipt": "/home/ailab/Workspace/dev/ai/agent-openui/.archify/architecture-los-agent-20261116-120609/los-agent-architecture.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-16T04:07:12.161Z",
+    "source": "network",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4721,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

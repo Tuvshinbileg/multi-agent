@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "LOS Agent — системийн архитектур",
+    "locale": "mn",
+    "output": ".archify/architecture-los-agent-20261116-120609/los-agent-architecture.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/Tuvshinbileg/multi-agent.git",
+      "provider": "github",
+      "revision": "f010994d717d7abb467828451f54fadb4e99cd44"
+    }
+  },
+  "components": [
+    { "id": "officer", "type": "external", "label": "Зээлийн ажилтан", "sublabel": "хөтөч", "pos": [40, 40], "size": [130, 60] },
+    {
+      "id": "web", "type": "frontend", "label": "Next.js UI", "sublabel": "чат + кейсийн самбар :3100", "tag": "OpenUI Renderer",
+      "pos": [220, 40], "size": [150, 68],
+      "sources": [
+        { "path": "frontend/src/components/chat/Chat.tsx", "line": 176, "end_line": 206, "label": "send()" },
+        { "path": "frontend/src/lib/los/api.ts", "line": 72, "end_line": 101, "label": "streamChat" },
+        { "path": "frontend/src/components/chat/AssistantMessage.tsx", "line": 137, "end_line": 148, "label": "Renderer" }
+      ]
+    },
+    {
+      "id": "api", "type": "backend", "label": "FastAPI API", "sublabel": "/api router-ууд · SSE",
+      "pos": [530, 40], "size": [150, 60],
+      "sources": [
+        { "path": "backend/src/main.py", "line": 25, "end_line": 50, "label": "create_app" },
+        { "path": "backend/src/api/path/chat.py", "line": 153, "end_line": 163, "label": "POST /chat" },
+        { "path": "backend/src/api/path/info.py", "line": 42, "end_line": 55, "label": "BackgroundTasks" }
+      ]
+    },
+    {
+      "id": "chat", "type": "backend", "label": "ChatService", "sublabel": "turn → ChatEvent урсгал",
+      "pos": [800, 40], "size": [160, 60],
+      "sources": [
+        { "path": "backend/src/infra/services/chat_service.py", "line": 68, "end_line": 93, "label": "stream()" },
+        { "path": "backend/src/infra/agent/streaming.py", "line": 169, "end_line": 185, "label": "chat_events" }
+      ]
+    },
+    {
+      "id": "orch", "type": "backend", "label": "Orchestrator graph", "sublabel": "LangGraph: agent ⇄ tools", "tag": "checkpoint: thread_id",
+      "pos": [800, 220], "size": [160, 68],
+      "sources": [
+        { "path": "backend/src/infra/agent/graphs/orchestrator.py", "line": 71, "end_line": 90, "label": "build graph" },
+        { "path": "backend/src/infra/agent/nodes/agent.py", "line": 98, "end_line": 109, "label": "agent node" },
+        { "path": "backend/src/infra/agent/runtime.py", "line": 60, "end_line": 73, "label": "lazy compile" }
+      ]
+    },
+    {
+      "id": "llm", "type": "cloud", "label": "LLM provider", "sublabel": "ai& · Anthropic",
+      "pos": [1080, 220], "size": [130, 60],
+      "sources": [
+        { "path": "backend/src/infra/adapters/llm/factory.py", "line": 52, "end_line": 93, "label": "make_chat_model" },
+        { "path": "backend/src/config/settings.py", "line": 47, "end_line": 56, "label": "LLM settings" }
+      ]
+    },
+    {
+      "id": "services", "type": "backend", "label": "Domain services", "sublabel": "хүсэлт · кейс · скоринг · хуулга",
+      "pos": [510, 220], "size": [180, 60],
+      "sources": [
+        { "path": "backend/src/config/dependency.py", "line": 130, "end_line": 147, "label": "Container" },
+        { "path": "backend/src/infra/agent/tools/_common.py", "line": 37, "end_line": 45, "label": "persist_alerts" },
+        { "path": "backend/src/infra/services/info_service.py", "line": 83, "end_line": 97, "label": "fetch_for_case" }
+      ]
+    },
+    {
+      "id": "specialists", "type": "backend", "label": "Specialist agents", "sublabel": "Credit · Evidence · Clarify", "tag": "Policy Guard",
+      "pos": [800, 400], "size": [160, 68],
+      "sources": [
+        { "path": "backend/src/infra/agent/specialists/graph.py", "line": 81, "end_line": 131, "label": "build_graph" },
+        { "path": "backend/src/infra/agent/tools/specialists.py", "line": 72, "end_line": 101, "label": "run_credit_analysis" },
+        { "path": "backend/src/infra/agent/policy_guard.py", "line": 28, "end_line": 39, "label": "PolicyGuard.check" }
+      ]
+    },
+    {
+      "id": "registries", "type": "external", "label": "ЗМС / ХУР", "sublabel": "mock | HTTP adapter",
+      "pos": [220, 220], "size": [150, 60],
+      "sources": [
+        { "path": "backend/src/infra/adapters/zms/__init__.py", "line": 10, "end_line": 16, "label": "make_zms_adapter" },
+        { "path": "backend/src/infra/services/info_service.py", "line": 45, "end_line": 49, "label": "_pull" },
+        { "path": "backend/src/config/settings.py", "line": 69, "end_line": 73, "label": "adapter settings" }
+      ]
+    },
+    {
+      "id": "db", "type": "database", "label": "App database", "sublabel": "SQLite | Postgres", "tag": "+ checkpoints",
+      "pos": [525, 580], "size": [150, 68],
+      "sources": [
+        { "path": "backend/src/infra/database/alchemist/unit_of_work.py", "line": 43, "end_line": 55, "label": "unit of work" },
+        { "path": "backend/src/config/settings.py", "line": 87, "end_line": 110, "label": "database_url" },
+        { "path": "backend/src/infra/agent/checkpointer.py", "line": 19, "end_line": 44, "label": "open_checkpointer" }
+      ]
+    }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "FastAPI процесс (backend/)", "wraps": ["api", "chat", "services", "orch", "specialists"] }
+  ],
+  "connections": [
+    { "id": "officer-web", "from": "officer", "to": "web" },
+    { "id": "web-api", "from": "web", "to": "api", "label": "REST + SSE /api/*", "variant": "emphasis" },
+    { "id": "api-chat", "from": "api", "to": "chat", "label": "agent.stream()", "variant": "emphasis" },
+    { "id": "api-services", "from": "api", "to": "services", "label": "REST use case" },
+    { "id": "chat-orch", "from": "chat", "to": "orch", "label": "graph.astream", "variant": "emphasis" },
+    { "id": "orch-llm", "from": "orch", "to": "llm", "label": "ainvoke" },
+    { "id": "orch-services", "from": "orch", "to": "services", "label": "tool calls" },
+    { "id": "orch-specialists", "from": "orch", "to": "specialists", "label": "agent-as-tool" },
+    { "id": "specialists-services", "from": "specialists", "to": "services", "label": "өгөгдөл уншина", "variant": "dashed", "fromSide": "left", "toSide": "bottom" },
+    { "id": "services-registries", "from": "services", "to": "registries", "label": "fetch(register)" },
+    { "id": "services-db", "from": "services", "to": "db", "label": "unit of work · SQL" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Чатын нэг turn",
+      "items": [
+        "Chat.tsx → POST /api/chat {thread_id, message}; хариу нь SSE ChatEvent",
+        "Дараалал: tool → alert → assessment → progress → focus → text → done | error",
+        "Хариу нь OpenUI program; Renderer LOS компонентуудаар зурна"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Multi-agent",
+      "items": [
+        "Orchestrator 14 tool-той; specialist-ууд tool хэлбэрээр дуудагдана",
+        "Specialist graph: load → analyze → validate → finish → guard",
+        "Specialist-ууд ч мөн LLM factory-г ашиглана; түлхүүргүй бол кодын fallback",
+        "ЗМС/ХУР татсан эсвэл хуулга хадгалсны дараа Evidence Analyst BackgroundTasks-аар ажиллана"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Өгөгдөл ба нууцлал",
+      "items": [
+        "Регистр Fernet-ээр шифрлэгдэж, HMAC-аар хайгдана",
+        "Model болон checkpoint руу орохын өмнө регистр маскална (pii.py)",
+        "Чатын түүх LangGraph checkpointer-ээр апп-ын өөрийн DB-д хадгалагдана",
+        "Policy Guard хэзээ ч блоклохгүй: warn / fail-г ажилтанд харуулна"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Тохиргоо",
+      "items": [
+        "NEXT_PUBLIC_API_BASE_URL хоосон бол UI нь /api/mock route-уудыг ашиглана",
+        "system_prompt.txt нь frontend-ийн OpenUI library-аас үүснэ (npm run prompt:gen)",
+        "LLM_PROVIDER: aiand (default) эсвэл anthropic; Langfuse tracing сонголтоор"
+      ]
+    }
+  ]
+}
